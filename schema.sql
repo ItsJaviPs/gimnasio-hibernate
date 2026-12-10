@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS gimnasio;
+USE gimnasio;
+
+CREATE TABLE socio (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL,
+  plan VARCHAR(20) NOT NULL,
+  telefono VARCHAR(20)
+);
+
+CREATE TABLE pago (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  fecha DATE NOT NULL,
+  concepto VARCHAR(100),
+  importe DECIMAL(8,2) NOT NULL,
+  socio_id INT NOT NULL,
+  FOREIGN KEY (socio_id) REFERENCES socio(id)
+);
