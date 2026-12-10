@@ -42,6 +42,12 @@ public class Main {
         service.pagosAltos(new BigDecimal("40")).forEach(pago ->
                 System.out.println(pago.getFecha() + " | " + pago.getConcepto() + " | " + pago.getImporte() + " € | " + pago.getSocio().getNombre()));
 
+        System.out.println("===== H5 eliminarPago =====");
+        Integer idOctubre = ana.getPagos().get(0).getId();
+        System.out.println("Eliminar pago " + idOctubre + ": " + service.eliminarPago(idOctubre));
+        System.out.println("Eliminar pago 999: " + service.eliminarPago(999));
+        mostrarFicha(service, ana.getId());
+
         service.cerrar();
     }
 

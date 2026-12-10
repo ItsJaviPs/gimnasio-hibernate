@@ -58,6 +58,26 @@ public class HibernateService {
         }
     }
 
+    public boolean eliminarPago(Integer idPago) {
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            try {
+                Pago pago = session.find(Pago.class, idPago);
+                if (pago == null) {
+                    tx.rollback();
+                    return false;
+                }
+                pago.getSocio().getPagos().remove(pago);
+                session.remove(pago);
+                tx.commit();
+                return true;
+            } catch (Exception e) {
+                tx.rollback();
+                throw e;
+            }
+        }
+    }
+
     public void cerrar() {
         sessionFactory.close();
     }
