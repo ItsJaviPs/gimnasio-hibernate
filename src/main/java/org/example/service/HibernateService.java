@@ -23,6 +23,12 @@ public class HibernateService {
         sessionFactory.inTransaction(session -> session.persist(socio));
     }
 
+    public Optional<Socio> buscarFichaCompleta(Integer idSocio) {
+        try (Session session = sessionFactory.openSession()) {
+            return Optional.ofNullable(session.find(Socio.class, idSocio));
+        }
+    }
+
     public void cerrar() {
         sessionFactory.close();
     }

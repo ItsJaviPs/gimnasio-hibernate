@@ -7,7 +7,7 @@ import org.example.service.HibernateService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class Main {         
+public class Main {
 
     public static void main(String[] args) {
         HibernateService service = new HibernateService();
@@ -26,6 +26,17 @@ public class Main {
         System.out.println("Socio " + ana.getId() + " guardado con " + ana.getPagos().size() + " pagos");
         System.out.println("Socio " + luis.getId() + " guardado con " + luis.getPagos().size() + " pagos");
 
+        System.out.println("===== H2 buscarFichaCompleta =====");
+        mostrarFicha(service, ana.getId());
+        mostrarFicha(service, 999);
+
         service.cerrar();
+    }
+
+    private static void mostrarFicha(HibernateService service, Integer idSocio) {
+        service.buscarFichaCompleta(idSocio).ifPresentOrElse(socio -> {
+            System.out.println(socio.getId() + " - " + socio.getNombre() + " (" + socio.getPlan() + ") Tel: " + socio.getTelefono());
+            socio.getPagos().forEach(pago -> System.out.println("   " + pago));
+        }, () -> System.out.println("No existe el socio " + idSocio));
     }
 }
