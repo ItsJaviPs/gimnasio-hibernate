@@ -29,6 +29,27 @@ public class HibernateService {
         }
     }
 
+    public boolean moverPago(Integer idPago, Integer idSocioDestino) {
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            try {
+                Pago pago = session.find(Pago.class, idPago);
+                Socio destino = session.find(Socio.class, idSocioDestino);
+                if (pago == null || destino == null) {
+                    tx.rollback();
+                    return false;
+                }
+                pago.getSocio().getPagos().remove(pago);
+                destino.addPago(pago);
+                tx.commit();
+                return true;
+            } catch (Exception e) {
+                tx.rollback();
+                throw e;
+            }
+        }
+    }
+
     public void cerrar() {
         sessionFactory.close();
     }

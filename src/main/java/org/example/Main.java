@@ -30,6 +30,14 @@ public class Main {
         mostrarFicha(service, ana.getId());
         mostrarFicha(service, 999);
 
+        System.out.println("===== H3 moverPago =====");
+        Integer idMatricula = ana.getPagos().get(2).getId();
+        System.out.println("Mover pago " + idMatricula + " a Luis: " + service.moverPago(idMatricula, luis.getId()));
+        System.out.println("Mover pago 999: " + service.moverPago(999, luis.getId()));
+        System.out.println("Mover a socio 999: " + service.moverPago(idMatricula, 999));
+        mostrarFicha(service, ana.getId());
+        mostrarFicha(service, luis.getId());
+
         service.cerrar();
     }
 
