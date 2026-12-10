@@ -50,6 +50,14 @@ public class HibernateService {
         }
     }
 
+    public List<Pago> pagosAltos(BigDecimal importeMinimo) {
+        try (Session session = sessionFactory.openSession()) {
+            return session.createQuery("FROM Pago p WHERE p.importe > :minimo ORDER BY p.importe DESC", Pago.class)
+                    .setParameter("minimo", importeMinimo)
+                    .getResultList();
+        }
+    }
+
     public void cerrar() {
         sessionFactory.close();
     }

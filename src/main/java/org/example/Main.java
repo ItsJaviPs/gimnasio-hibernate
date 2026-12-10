@@ -38,6 +38,10 @@ public class Main {
         mostrarFicha(service, ana.getId());
         mostrarFicha(service, luis.getId());
 
+        System.out.println("===== H4 pagosAltos =====");
+        service.pagosAltos(new BigDecimal("40")).forEach(pago ->
+                System.out.println(pago.getFecha() + " | " + pago.getConcepto() + " | " + pago.getImporte() + " € | " + pago.getSocio().getNombre()));
+
         service.cerrar();
     }
 
